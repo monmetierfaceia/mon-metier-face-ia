@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon métier face à l'IA</title>
+<meta name="description" content="Diagnostic gratuit en 3 minutes : quelles tâches de votre métier l'IA peut automatiser, lesquelles restent, et quoi faire dès cette semaine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: une colonne de lecture calme, le diagnostic comme un relevé de tâches, résultat en barre graduée */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#1d2622; --muted:#5b6862; --line:#d9dfdb;
+  --accent:#1f6f5c; --accent-ink:#ffffff; --warn:#b4562b; --mid:#c49a2c; --safe:#2f7d4f;
+  --display:"Fraunces", Georgia, serif; --body:"Source Sans 3", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121815; --surface:#1a221e; --ink:#e6ece8; --muted:#9aa8a1; --line:#2c3732;
+  --accent:#5cc0a3; --accent-ink:#0d1512; --warn:#e08a5f; --mid:#e0bd5c; --safe:#6cc28f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);font-weight:650;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.5rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--accent);font-weight:600}
+header{display:grid;gap:14px;margin-bottom:36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+section{display:grid;gap:18px;margin-top:36px}
+.task{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task label{min-width:0}
+.task select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media (max-width:480px){.task{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:default}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--safe),var(--mid),var(--warn))}
+.range{position:absolute;top:-4px;height:22px;border:2px solid var(--ink);border-radius:6px;background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:2.2rem;font-variant-numeric:tabular-nums}
+ul.cls{margin:0;padding-left:1.2em}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-left:6px}
+.t-auto{color:var(--warn)} .t-aug{color:var(--mid)} .t-dur{color:var(--safe)}
+form{display:grid;gap:14px}
+.field{display:grid;gap:4px}
+.field input[type=text],.field input[type=email]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.check{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.check input{margin-top:6px;width:18px;height:18px}
+.note{font-size:.9rem;color:var(--muted)}
+.ok{border-color:var(--accent)}
+.err{color:var(--warn);font-weight:600}
+footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
+@media (prefers-reduced-motion:no-preference){.range{transition:left .4s,width .4s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Diagnostic gratuit · 3 minutes</span>
+  <h1>Que va changer l'IA dans votre métier, concrètement&nbsp;?</h1>
+  <p class="lead">Indiquez combien de temps vous passez sur chaque type de tâche. Vous verrez lesquelles l'IA sait déjà faire, lesquelles elle va accélérer, et lesquelles restent humaines. Sans inscription.</p>
+</header>
+
+<div class="card" id="diag">
+  <div id="tasks"></div>
+  <div style="margin-top:18px"><button id="go" type="button">Voir mon résultat</button></div>
+</div>
+
+<section id="result" hidden>
+  <h2>Votre résultat</h2>
+  <div class="card" style="display:grid;gap:16px">
+    <div><span class="big" id="score"></span> <span class="note">part estimée de votre temps de travail automatisable avec les outils actuels</span></div>
+    <div class="gauge" aria-hidden="true"><div class="range" id="range"></div></div>
+    <div class="scale"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+    <p class="note" id="explain"></p>
+    <div id="cls"></div>
+    <p class="note">Cette estimation repose sur vos réponses et sur ce que les outils d'IA font de façon fiable fin 2026. Elle ne prédit pas ce que fera votre employeur. Un poste disparaît rarement d'un coup : ce sont surtout les tâches qui changent.</p>
+  </div>
+</section>
+
+<section id="join" hidden>
+  <h2>Recevoir votre plan d'action personnalisé</h2>
+  <p>Nous préparons un plan de reconversion sur mesure : les métiers proches du vôtre qui recrutent, les compétences à ajouter, et des formations précises (dont celles finançables par votre CPF). Inscrivez-vous pour être prévenu à l'ouverture.</p>
+  <form id="f" class="card" novalidate>
+    <div class="field"><label for="prenom">Prénom</label><input id="prenom" type="text" maxlength="80" autocomplete="given-name"></div>
+    <div class="field"><label for="email">E-mail *</label><input id="email" type="email" required maxlength="254" autocomplete="email"></div>
+    <div class="field"><label for="metier">Votre métier *</label><input id="metier" type="text" required maxlength="120" placeholder="ex. comptable fournisseurs"></div>
+    <div class="field"><label for="secteur">Secteur</label><input id="secteur" type="text" maxlength="120" placeholder="ex. banque, assurance, industrie"></div>
+    <label class="check"><input id="preresa" type="checkbox"><span><strong>Je préréserve mon plan personnalisé à 49 €.</strong> Aucun paiement maintenant. Vous me contacterez à l'ouverture et je déciderai à ce moment-là.</span></label>
+    <label class="check"><input id="consent" type="checkbox" required><span>J'accepte que mes réponses et mon e-mail soient utilisés uniquement pour me recontacter au sujet de ce service. Désinscription sur simple demande. *</span></label>
+    <div><button id="send" type="submit">M'inscrire</button></div>
+    <p id="msg" class="note" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <p>Nous ne promettons pas d'emploi. Nous vous aidons à voir clair et à agir. Si notre service ne vous convient pas, France Travail, l'APEC et le bilan de compétences financé par le CPF sont de bonnes options.</p>
+  <p id="legal">Responsable du traitement : MyJournali, contact : <span id="contact">monmetierfaceia@gmail.com</span>. Données hébergées dans l'Union européenne (Paris), conservées 12 mois au plus.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var API = "https://lztimrtslogohroyclew.supabase.co/rest/v1/waitlist";
+  var KEY = "sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
+  // w = part de la tâche réalisable de façon fiable par l'IA actuelle (estimation interne, révisée régulièrement)
+  var TASKS = [
+    {id:"redac", label:"Rédiger des textes courants (e-mails, comptes rendus, courriers types)", w:.75},
+    {id:"saisie", label:"Saisir, contrôler ou rapprocher des données", w:.8},
+    {id:"faq", label:"Répondre aux questions habituelles de clients ou d'usagers", w:.7},
+    {id:"synth", label:"Résumer, traduire ou classer des documents", w:.8},
+    {id:"report", label:"Produire des tableaux de bord et des analyses chiffrées", w:.55},
+    {id:"plan", label:"Organiser des plannings, relancer, suivre des dossiers", w:.5},
+    {id:"nego", label:"Négocier, convaincre, gérer des situations tendues", w:.15},
+    {id:"people", label:"Encadrer, former ou accompagner des personnes", w:.15},
+    {id:"terrain", label:"Travailler sur le terrain, manipuler, réparer, soigner", w:.08},
+    {id:"decide", label:"Décider dans des situations floues ou nouvelles", w:.2}
+  ];
+  var FREQ = [["0","Jamais"],["1","Un peu"],["2","Souvent"],["3","L'essentiel de mon temps"]];
+  var box = document.getElementById("tasks");
+  TASKS.forEach(function(t){
+    var row = document.createElement("div"); row.className = "task";
+    var l = document.createElement("label"); l.htmlFor = "q_"+t.id; l.textContent = t.label;
+    var s = document.createElement("select"); s.id = "q_"+t.id;
+    FREQ.forEach(function(f){ var o=document.createElement("option"); o.value=f[0]; o.textContent=f[1]; s.appendChild(o); });
+    row.appendChild(l); row.appendChild(s); box.appendChild(row);
+  });
+  // exemple pré-rempli pour montrer l'outil ; l'utilisateur ajuste
+  ["redac","saisie","report","plan"].forEach(function(id,i){ document.getElementById("q_"+id).value = i<2 ? "2" : "1"; });
+
+  var last = null;
+  document.getElementById("go").addEventListener("click", function(){
+    var num=0, den=0, answers={}, groups={auto:[],aug:[],dur:[]};
+    TASKS.forEach(function(t){
+      var f = +document.getElementById("q_"+t.id).value; answers[t.id]=f;
+      num += f*t.w; den += f;
+      if(f>0){ (t.w>=.7?groups.auto:t.w>=.4?groups.aug:groups.dur).push(t.label); }
+    });
+    var res = document.getElementById("result"), join = document.getElementById("join");
+    if(den===0){ document.getElementById("score").textContent="—"; document.getElementById("explain").textContent="Indiquez au moins une tâche pour obtenir un résultat."; res.hidden=false; return; }
+    var score = Math.round(num/den*100), lo=Math.max(0,score-15), hi=Math.min(100,score+15);
+    last = {score:score, answers:answers};
+    document.getElementById("score").textContent = lo+" à "+hi+" %";
+    var r = document.getElementById("range"); r.style.left = lo+"%"; r.style.width = (hi-lo)+"%";
+    document.getElementById("explain").textContent = score>=60
+      ? "Une grande partie de vos tâches peut déjà être faite par l'IA. C'est le bon moment pour déplacer votre métier vers ce qu'elle fait mal : la relation, le jugement, l'encadrement."
+      : score>=35
+      ? "Votre métier va changer sans disparaître : l'IA va accélérer une partie de votre travail. Ceux qui maîtrisent ces outils prendront l'avantage."
+      : "L'essentiel de votre travail reste difficile à automatiser. Apprendre à utiliser l'IA sur vos tâches répétitives vous fera gagner du temps.";
+    var cls = document.getElementById("cls"); cls.textContent = "";
+    [["auto","Déjà automatisable","t-auto"],["aug","Accélérée par l'IA","t-aug"],["dur","Reste humaine","t-dur"]].forEach(function(g){
+      if(!groups[g[0]].length) return;
+      var h=document.createElement("p"); h.style.margin="8px 0 4px"; var tg=document.createElement("span"); tg.className="tag "+g[2]; tg.style.marginLeft="0"; tg.textContent=g[1]; h.appendChild(tg); cls.appendChild(h);
+      var ul=document.createElement("ul"); ul.className="cls"; groups[g[0]].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); cls.appendChild(ul);
+    });
+    res.hidden=false; join.hidden=false; res.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  var src = "direct";
+  try{ var p = new URLSearchParams(location.search).get("src"); if(p) src = p.slice(0,80); }catch(e){}
+
+  document.getElementById("f").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var msg = document.getElementById("msg"); msg.className="note";
+    var email = document.getElementById("email").value.trim(), metier = document.getElementById("metier").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className="err"; msg.textContent="Vérifiez votre adresse e-mail."; return; }
+    if(metier.length<2){ msg.className="err"; msg.textContent="Indiquez votre métier."; return; }
+    if(!document.getElementById("consent").checked){ msg.className="err"; msg.textContent="Cochez la case de consentement pour vous inscrire."; return; }
+    var btn = document.getElementById("send"); btn.disabled = true; msg.textContent = "Envoi…";
+    fetch(API,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({email:email, prenom:document.getElementById("prenom").value.trim()||null, metier:metier,
+        secteur:document.getElementById("secteur").value.trim()||null, score_exposition:last?last.score:null,
+        reponses:last?last.answers:null, preresa_49:document.getElementById("preresa").checked, consentement:true, source:src})})
+    .then(function(r){
+      if(r.ok){ msg.textContent="C'est noté. Nous vous écrirons à l'ouverture, pas avant."; document.getElementById("f").classList.add("ok"); return; }
+      if(r.status===409){ msg.textContent="Vous êtes déjà inscrit avec cette adresse."; return; }
+      throw new Error(r.status);
+    }).catch(function(){ msg.className="err"; msg.textContent="L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
