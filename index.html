@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mon métier face à l'IA</title>
 <meta name="description" content="Diagnostic gratuit en 3 minutes : quelles tâches de votre métier l'IA peut automatiser, lesquelles restent, et quoi faire dès cette semaine.">
+<meta property="og:title" content="Mon métier face à l'IA : diagnostic gratuit">
+<meta property="og:description" content="En 3 minutes, voyez quelles tâches de votre métier l'IA sait déjà faire, lesquelles elle accélère, et lesquelles restent humaines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monmetierfaceia.github.io/mon-metier-face-ia/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
@@ -92,7 +97,19 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
     <label class="check"><input id="consent" type="checkbox" required><span>J'accepte que mes réponses et mon e-mail soient utilisés uniquement pour me recontacter au sujet de ce service. Désinscription sur simple demande. *</span></label>
     <div><button id="send" type="submit">M'inscrire</button></div>
     <p id="msg" class="note" role="status"></p>
+    <div id="share" hidden style="display:grid;gap:8px"><p class="note">Un collègue se pose la même question ? Envoyez-lui le diagnostic :</p><div><button type="button" id="copy">Copier le lien du diagnostic</button></div></div>
   </form>
+</section>
+
+<section id="faq">
+  <h2>Questions fréquentes</h2>
+  <div class="card" style="display:grid;gap:14px">
+    <div><strong>Est-ce que je vais perdre mon emploi ?</strong><br>Personne ne peut le dire. Le diagnostic montre quelles tâches changent, pas ce que décidera votre employeur.</div>
+    <div><strong>D'où vient le score ?</strong><br>De vos réponses, croisées avec ce que les outils d'IA font de façon fiable aujourd'hui. D'où la marge de plus ou moins 15 points.</div>
+    <div><strong>La préréservation m'engage-t-elle ?</strong><br>Non. Aucun paiement maintenant. Nous vous écrirons à l'ouverture et vous déciderez.</div>
+    <div><strong>Que faites-vous de mes données ?</strong><br>Elles servent uniquement à vous recontacter pour ce service. Jamais revendues. Suppression sur simple e-mail.</div>
+    <div><strong>Et si votre offre ne me convient pas ?</strong><br>France Travail, l'APEC et le bilan de compétences financé par le CPF sont de bonnes options.</div>
+  </div>
 </section>
 
 <footer>
@@ -174,10 +191,15 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
         secteur:document.getElementById("secteur").value.trim()||null, score_exposition:last?last.score:null,
         reponses:last?last.answers:null, preresa_49:document.getElementById("preresa").checked, consentement:true, source:src})})
     .then(function(r){
-      if(r.ok){ msg.textContent="C'est noté. Nous vous écrirons à l'ouverture, pas avant."; document.getElementById("f").classList.add("ok"); return; }
+      if(r.ok){ msg.textContent="C'est noté. Nous vous écrirons à l'ouverture, pas avant."; document.getElementById("f").classList.add("ok"); document.getElementById("share").hidden=false; return; }
       if(r.status===409){ msg.textContent="Vous êtes déjà inscrit avec cette adresse."; return; }
       throw new Error(r.status);
     }).catch(function(){ msg.className="err"; msg.textContent="L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."; btn.disabled=false; });
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var url="https://monmetierfaceia.github.io/mon-metier-face-ia/?src=partage", b=this;
+    var done=function(){ b.textContent="Lien copié"; };
+    try{ navigator.clipboard.writeText(url).then(done,function(){ b.textContent=url; }); }catch(e){ b.textContent=url; }
   });
 })();
 </script>
