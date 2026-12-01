@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://monmetierfaceia.github.io/mon-metier-face-ia/sitemap.xml
