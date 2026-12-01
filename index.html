@@ -113,8 +113,9 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 </section>
 
 <footer>
+  <p><a href="pour-les-cse.html" style="color:var(--accent)">Vous êtes CSE, RH ou association ? Proposez le diagnostic à vos équipes</a></p>
   <p>Nous ne promettons pas d'emploi. Nous vous aidons à voir clair et à agir. Si notre service ne vous convient pas, France Travail, l'APEC et le bilan de compétences financé par le CPF sont de bonnes options.</p>
-  <p id="legal">Responsable du traitement : MyJournali, contact : <span id="contact">monmetierfaceia@gmail.com</span>. Données hébergées dans l'Union européenne (Supabase, Paris), conservées 12 mois au plus. Suppression sur simple demande à cette adresse. Site hébergé par GitHub Pages (GitHub Inc.).</p>
+  <p id="legal">Statistiques de visite anonymes, sans cookie. Responsable du traitement : MyJournali, contact : <span id="contact">monmetierfaceia@gmail.com</span>. Données hébergées dans l'Union européenne (Supabase, Paris), conservées 12 mois au plus. Suppression sur simple demande à cette adresse. Site hébergé par GitHub Pages (GitHub Inc.).</p>
 </footer>
 </div>
 
@@ -122,6 +123,12 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 (function(){
   var API = "https://lztimrtslogohroyclew.supabase.co/rest/v1/waitlist";
   var KEY = "sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
+  var EV = "https://lztimrtslogohroyclew.supabase.co/rest/v1/events";
+  var src = "direct";
+  try{ var p0 = new URLSearchParams(location.search).get("src"); if(p0) src = p0.slice(0,80); }catch(e){}
+  // compteur anonyme : aucun cookie, aucune donnée personnelle
+  function track(type, score){ try{ fetch(EV,{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:type,source:src,score:(score==null?null:score)})}).catch(function(){}); }catch(e){} }
+  track("visit");
   // w = part de la tâche réalisable de façon fiable par l'IA actuelle (estimation interne, révisée régulièrement)
   var TASKS = [
     {id:"redac", label:"Rédiger des textes courants (e-mails, comptes rendus, courriers types)", w:.75},
@@ -172,11 +179,10 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
       var h=document.createElement("p"); h.style.margin="8px 0 4px"; var tg=document.createElement("span"); tg.className="tag "+g[2]; tg.style.marginLeft="0"; tg.textContent=g[1]; h.appendChild(tg); cls.appendChild(h);
       var ul=document.createElement("ul"); ul.className="cls"; groups[g[0]].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); cls.appendChild(ul);
     });
+    track("diag_done", score);
     res.hidden=false; join.hidden=false; res.scrollIntoView({behavior:"smooth",block:"start"});
   });
 
-  var src = "direct";
-  try{ var p = new URLSearchParams(location.search).get("src"); if(p) src = p.slice(0,80); }catch(e){}
 
   document.getElementById("f").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -191,7 +197,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
         secteur:document.getElementById("secteur").value.trim()||null, score_exposition:last?last.score:null,
         reponses:last?last.answers:null, preresa_49:document.getElementById("preresa").checked, consentement:true, source:src})})
     .then(function(r){
-      if(r.ok){ msg.textContent="C'est noté. Nous vous écrirons à l'ouverture, pas avant."; document.getElementById("f").classList.add("ok"); document.getElementById("share").hidden=false; return; }
+      if(r.ok){ track("signup"); msg.textContent="C'est noté. Nous vous écrirons à l'ouverture, pas avant."; document.getElementById("f").classList.add("ok"); document.getElementById("share").hidden=false; return; }
       if(r.status===409){ msg.textContent="Vous êtes déjà inscrit avec cette adresse."; return; }
       throw new Error(r.status);
     }).catch(function(){ msg.className="err"; msg.textContent="L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."; btn.disabled=false; });
