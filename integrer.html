@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intégrer le widget gratuit</title>
+<meta name="description" content="Un widget gratuit à intégrer sur le site de votre structure (Point accueil emploi, Cité des métiers, CSE) : chaque visiteur voit ce que l'IA change dans son métier.">
+<link rel="canonical" href="https://monmetierfaceia.github.io/mon-metier-face-ia/integrer.html">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#1d2622;--muted:#5b6862;--line:#d9dfdb;--accent:#1f6f5c;--accent-ink:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#121815;--surface:#1a221e;--ink:#e6ece8;--muted:#9aa8a1;--line:#2c3732;--accent:#5cc0a3;--accent-ink:#0d1512;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px;display:grid;gap:24px}
+h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:0}
+h2{font-size:1.3rem;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px}
+textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:90px}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;justify-self:start}
+iframe{width:100%;max-width:540px;height:500px;border:0}
+.muted{color:var(--muted);font-size:.95rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <span class="muted">Pour les structures d'accompagnement et les CSE</span>
+    <h1>Un widget gratuit pour votre site</h1>
+    <p>Vos visiteurs choisissent leur métier et voient tout de suite ce que l'IA fait déjà, ce qu'elle accélère, et ce qui reste humain. Ensuite, ils peuvent faire le diagnostic gratuit de leur poste. C'est gratuit, sans publicité, sans cookie et sans compte à créer.</p>
+  </header>
+  <section class="card">
+    <h2>Aperçu</h2>
+    <iframe src="widget.html" title="Mon métier face à l'IA"></iframe>
+  </section>
+  <section class="card">
+    <h2>Le code à coller</h2>
+    <p class="muted">Collez ce code dans une page de votre site, comme vous intégreriez une vidéo. Remplacez « votre-structure » par un nom court, sans espace : cela nous permet de vous dire combien de vos visiteurs l'ont utilisé.</p>
+    <textarea id="code" readonly>&lt;iframe src="https://monmetierfaceia.github.io/mon-metier-face-ia/widget.html?p=votre-structure" title="Mon métier face à l'IA" style="width:100%;max-width:540px;height:500px;border:0" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+    <button type="button" id="cp">Copier le code</button>
+  </section>
+  <section class="card">
+    <h2>Nos engagements</h2>
+    <p>Aucune donnée personnelle n'est collectée par le widget. Nous comptons seulement, de façon anonyme, les affichages et les clics. Le contenu est relu, sans promesse d'emploi ni chiffre non sourcé. Nous rappelons aussi toujours les aides publiques gratuites (CEP, CPF, période de reconversion).</p>
+    <p class="muted">Une question ? monmetierfaceia@gmail.com · <a href="./">Le diagnostic</a> · <a href="pour-les-cse.html">Pour les CSE</a></p>
+  </section>
+</div>
+<script>
+document.getElementById("cp").addEventListener("click",function(){var t=document.getElementById("code");t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand("copy");}this.textContent="Copié";});
+</script>
+</body>
+</html>

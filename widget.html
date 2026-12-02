@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon métier face à l'IA : widget</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#ffffff;--ink:#1d2622;--muted:#5b6862;--line:#d9dfdb;--accent:#1f6f5c;--accent-ink:#fff;--warn:#b4562b;--mid:#9a7a1f;--safe:#2f7d4f}
+@media (prefers-color-scheme: dark){:root{--bg:#1a221e;--ink:#e6ece8;--muted:#9aa8a1;--line:#2c3732;--accent:#5cc0a3;--accent-ink:#0d1512;--warn:#e08a5f;--mid:#e0bd5c;--safe:#6cc28f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;max-width:520px}
+h1{font-size:1.1rem;margin:0}
+p{margin:0}
+label{font-weight:600}
+select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.a{color:var(--warn)}.b{color:var(--mid)}.c{color:var(--safe)}
+a.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 16px}
+.n{font-size:.8rem;color:var(--muted)}
+select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Mon métier face à l'IA</h1>
+  <p>Choisissez un métier : voici ce que l'IA fait déjà, ce qu'elle accélère, et ce qui reste humain.</p>
+  <div><label for="m">Métier</label><select id="m"><option value="">Choisir…</option></select></div>
+  <ul id="r" hidden></ul>
+  <p><a class="btn" id="go" target="_blank" rel="noopener" href="https://monmetierfaceia.github.io/mon-metier-face-ia/?src=widget">Diagnostic gratuit de mon poste (3 min)</a></p>
+  <p class="n">Gratuit, sans inscription. Estimation générale, qui ne prédit pas la décision d'un employeur.</p>
+</div>
+<script>
+(function(){
+  var D=[["Assistant(e) administratif(ve)", "assistant-administratif-ia.html", "Courriers et e-mails types, comptes rendus à partir de notes, mise en forme de documents, saisie et classement.", "Gestion d'agendas, préparation de réunions, recherche d'informations, suivi de dossiers.", "Accueil, gestion des imprévus, arbitrage entre priorités, lien entre les personnes, confidentialité."], ["Assistant juridique", "assistant-juridique-ia.html", "Mise en forme d'actes types, recherche de jurisprudence simple, classement, suivi des échéances.", "Premiers jets de contrats, synthèses de dossiers, revue de clauses, veille juridique.", "Relation avec les clients et les avocats, jugement sur les situations particulières, confidentialité, responsabilité des actes, négociation."], ["Chargé de recrutement", "charge-recrutement-ia.html", "Rédaction d'annonces, premier tri de CV, prise de rendez-vous, réponses standard aux candidats.", "Recherche de profils, synthèses d'entretiens, préparation de grilles d'évaluation.", "Entretiens, évaluation humaine, négociation, conseil aux managers, lutte contre les biais, expérience des candidats."], ["Community manager", "community-manager-ia.html", "Premiers jets de posts, déclinaisons par réseau, visuels simples, programmation, réponses types.", "Veille, analyse des statistiques, calendrier éditorial, idées de contenus.", "Relation réelle avec la communauté, gestion de crise, ton de la marque, partenariats, jugement sur ce qu'il faut dire ou non."], ["Comptable", "comptable-ia.html", "Saisie des factures, rapprochements bancaires, lettrage, relances standard, premiers jets de tableaux.", "Clôtures, préparation des déclarations, contrôles de cohérence, reporting.", "Analyse des écarts, dialogue avec fournisseurs et clients, jugement sur les cas atypiques, conseil, responsabilité des comptes."], ["Conseiller(ère) client", "conseiller-client-ia.html", "Réponses aux questions fréquentes, suivi de commande, e-mails types, tri et routage des demandes.", "Recherche dans la base de connaissances, résumé de l'historique client, rédaction de réponses à relire.", "Clients mécontents, cas atypiques, gestes commerciaux, décisions, fidélisation."], ["Développeur", "developpeur-ia.html", "Code répétitif, premiers jets de fonctions, tests simples, documentation de base, traduction entre langages.", "Débogage, revues de code, migrations, prototypes, recherche dans la documentation.", "Comprendre le besoin réel, choisir l'architecture, arbitrer les compromis, sécurité, responsabilité de la mise en production, travail avec les équipes."], ["Gestionnaire de paie", "gestionnaire-paie-ia.html", "Saisie des variables, édition des bulletins, déclarations sociales standard, réponses aux questions fréquentes.", "Contrôles de cohérence, veille sur les taux et les règles, préparation des écarts, reporting social.", "Cas particuliers (arrêts, ruptures, conventions collectives atypiques), explication aux salariés, responsabilité des paies, conseil aux managers."], ["Gestionnaire sinistres", "gestionnaire-sinistres-ia.html", "Ouverture des dossiers, tri des déclarations, demandes de pièces, indemnisations simples.", "Analyse des pièces, détection des incohérences, estimation des montants, courriers.", "Dossiers complexes ou litigieux, assurés en difficulté, expertise, négociation, décision et responsabilité."], ["Graphiste", "graphiste-ia.html", "Déclinaisons de formats, détourages, retouches simples, premières pistes visuelles, visuels génériques.", "Recherche d'idées, maquettes, mises en page, adaptation de chartes.", "Comprendre la marque et le client, direction artistique, choix et cohérence, identité visuelle, droits et validation finale."], ["Rédacteur web", "redacteur-web-ia.html", "Premiers jets d'articles génériques, fiches produits, reformulations, résumés, méta-descriptions.", "Recherche documentaire, plans, optimisation pour les moteurs de recherche, relecture.", "Enquête et sources fiables, ton de la marque, interviews, angle éditorial, vérification des faits, responsabilité de ce qui est publié."], ["Secrétaire médicale", "secretaire-medicale-ia.html", "Prise de rendez-vous en ligne, rappels automatiques, premiers jets de courriers, classement des documents.", "Transcription de comptes rendus dictés, codage des actes, gestion des dossiers patients, facturation.", "Accueil des patients inquiets, gestion des urgences et des priorités, coordination avec les soignants, cas administratifs complexes."], ["Téléconseiller", "teleconseiller-ia.html", "Réponses aux questions simples par chatbot, routage des appels, prise de rendez-vous, suivi de commande.", "Recherche d'informations pendant l'appel, résumés d'appels, propositions de réponse.", "Clients mécontents ou en difficulté, situations inhabituelles, négociation, empathie, fidélisation."], ["Traducteur, rédacteur", "traducteur-ia.html", "Traduction brute de textes courants, premiers jets de rédaction standard, résumés, reformulations.", "Terminologie, recherche documentaire, contrôle de cohérence, mise en page multilingue.", "Relecture experte, adaptation culturelle, textes sensibles (juridique, médical, marketing), conseil au client, responsabilité du résultat."]];
+  var BASE="https://monmetierfaceia.github.io/mon-metier-face-ia/";
+  var q; try{q=new URLSearchParams(location.search);}catch(e){q=null}
+  var p=q&&q.get("p")?q.get("p").replace(/[^a-z0-9-]/gi,"").slice(0,40):"";
+  var src="widget"+(p?"-"+p:"");
+  var test=false; try{ if(q&&q.get("t")==="1")localStorage.setItem("mmfia_test","1"); test=localStorage.getItem("mmfia_test")==="1"; }catch(e){}
+  if(test) src="probe";
+  var KEY="sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
+  function track(type){ try{ fetch("https://lztimrtslogohroyclew.supabase.co/rest/v1/events",{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:type,source:src})}).catch(function(){}); }catch(e){} }
+  track("widget_view");
+  var sel=document.getElementById("m"), r=document.getElementById("r"), go=document.getElementById("go");
+  go.href=BASE+"?src="+encodeURIComponent(src);
+  D.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d[0];sel.appendChild(o);});
+  function li(cls,t,txt){var l=document.createElement("li");var s=document.createElement("span");s.className="tag "+cls;s.textContent=t+" ";l.appendChild(s);l.appendChild(document.createTextNode(txt));return l;}
+  sel.addEventListener("change",function(){
+    r.textContent="";
+    if(sel.value===""){r.hidden=true;return;}
+    var d=D[+sel.value];
+    r.appendChild(li("a","Déjà faisable :",d[2]));
+    r.appendChild(li("b","Accélérée :",d[3]));
+    r.appendChild(li("c","Reste humaine :",d[4]));
+    var l=document.createElement("li"); var a=document.createElement("a"); a.href=BASE+d[1]+"?src="+encodeURIComponent(src); a.target="_blank"; a.rel="noopener"; a.textContent="Détail et pistes pour évoluer"; a.style.color="var(--accent)"; l.appendChild(a); r.appendChild(l);
+    r.hidden=false; track("widget_choice");
+  });
+  go.addEventListener("click",function(){track("widget_click");});
+})();
+</script>
+</body>
+</html>
