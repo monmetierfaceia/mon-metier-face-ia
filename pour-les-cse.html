@@ -102,7 +102,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 <script>
 (function(){
   var KEY="sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
-  try{ fetch("https://lztimrtslogohroyclew.supabase.co/rest/v1/events",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:"page_cse",source:(new URLSearchParams(location.search).get("src")||"direct").slice(0,80)})}).catch(function(){}); }catch(e){}
+  try{ fetch("https://lztimrtslogohroyclew.supabase.co/rest/v1/events",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:"page_cse",source:((function(){try{var q=new URLSearchParams(location.search);if(q.get("t")==="1")localStorage.setItem("mmfia_test","1");if(q.get("t")==="0")localStorage.removeItem("mmfia_test");return localStorage.getItem("mmfia_test")==="1";}catch(e){return false;}})()?"probe":(new URLSearchParams(location.search).get("src")||"direct").slice(0,80))})}).catch(function(){}); }catch(e){}
   document.getElementById("copy").addEventListener("click",function(){
     var u=document.getElementById("lnk").textContent, b=this;
     try{ navigator.clipboard.writeText(u).then(function(){b.textContent="Lien copié";},function(){b.textContent=u;}); }catch(e){ b.textContent=u; }
