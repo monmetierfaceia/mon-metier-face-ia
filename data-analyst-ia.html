@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data analyst et IA : quelles tâches changent ?</title>
+<meta name="description" content="Data analyst : ce que l'IA sait déjà faire, ce qu'elle accélère, ce qui reste humain, et comment évoluer vers l'aide à la décision. Diagnostic gratuit.">
+<meta property="og:title" content="Data analyst et IA : quelles tâches changent ?">
+<meta property="og:description" content="La méthode tâche par tâche, en 3 étapes, et les aides publiques qui existent.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://monmetierfaceia.github.io/mon-metier-face-ia/data-analyst-ia.html">
+<link rel="canonical" href="https://monmetierfaceia.github.io/mon-metier-face-ia/data-analyst-ia.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: une colonne de lecture calme, le diagnostic comme un relevé de tâches, résultat en barre graduée */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#1d2622; --muted:#5b6862; --line:#d9dfdb;
+  --accent:#1f6f5c; --accent-ink:#ffffff; --warn:#b4562b; --mid:#c49a2c; --safe:#2f7d4f;
+  --display:"Fraunces", Georgia, serif; --body:"Source Sans 3", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121815; --surface:#1a221e; --ink:#e6ece8; --muted:#9aa8a1; --line:#2c3732;
+  --accent:#5cc0a3; --accent-ink:#0d1512; --warn:#e08a5f; --mid:#e0bd5c; --safe:#6cc28f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);font-weight:650;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.5rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--accent);font-weight:600}
+header{display:grid;gap:14px;margin-bottom:36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+section{display:grid;gap:18px;margin-top:36px}
+.task{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task label{min-width:0}
+.task select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media (max-width:480px){.task{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:default}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--safe),var(--mid),var(--warn))}
+.range{position:absolute;top:-4px;height:22px;border:2px solid var(--ink);border-radius:6px;background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:2.2rem;font-variant-numeric:tabular-nums}
+ul.cls{margin:0;padding-left:1.2em}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-left:6px}
+.t-auto{color:var(--warn)} .t-aug{color:var(--mid)} .t-dur{color:var(--safe)}
+form{display:grid;gap:14px}
+.field{display:grid;gap:4px}
+.field input[type=text],.field input[type=email]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.check{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.check input{margin-top:6px;width:18px;height:18px}
+.note{font-size:.9rem;color:var(--muted)}
+.ok{border-color:var(--accent)}
+.err{color:var(--warn);font-weight:600}
+footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
+@media (prefers-reduced-motion:no-preference){.range{transition:left .4s,width .4s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Métier par métier · Data analyst</span>
+  <h1>Data analyst et IA : quelles tâches changent&nbsp;?</h1>
+  <p class="lead"><strong>Un métier disparaît rarement d'un coup : ce sont ses tâches qui changent.</strong> Voici, tâche par tâche, ce que les outils d'IA font de façon fiable aujourd'hui dans un poste de data analyst, et ce qui reste humain.</p>
+</header>
+<section>
+  <div class="card">
+    <ul class="cls">
+      <li><span class="tag t-auto">déjà faisable</span> Requêtes simples, tableaux de bord standard, nettoyage de données, premiers graphiques.</li>
+      <li><span class="tag t-aug">accélérée</span> Analyses exploratoires, documentation, automatisation des rapports.</li>
+      <li><span class="tag t-dur">reste humaine</span> Poser les bonnes questions, comprendre le métier, interpréter avec prudence, expliquer aux décideurs, qualité des données.</li>
+    </ul>
+  </div>
+  <p>Chaque poste est différent : la part de chaque couleur dépend de votre temps réel sur ces tâches.</p>
+</section>
+<section>
+  <h2>Ce qui marche pour évoluer</h2>
+  <ul class="cls">
+    <li>Prendre en main ces outils soi-même pour gagner du temps sur l'orange.</li>
+    <li>Se positionner sur l'aide à la décision, la gouvernance des données et la relation avec les métiers.</li>
+    <li>Se faire accompagner gratuitement par un conseiller en évolution professionnelle (CEP) ; le CPF peut financer une formation.</li>
+  </ul>
+</section>
+<section>
+  <div class="card ok">
+    <h2>Votre poste, en 3 minutes</h2>
+    <p>Le diagnostic gratuit calcule la part de chaque couleur à partir de votre temps réel. Sans inscription.</p>
+    <p><a href="./?src=page-metier" style="color:var(--accent);font-weight:600">Faire le diagnostic gratuit</a></p>
+  </div>
+</section>
+<footer>
+  <p>Estimation générale, qui ne prédit pas la décision d'un employeur. <a href="mon-metier-va-t-il-disparaitre.html" style="color:var(--accent)">La méthode tâche par tâche</a></p>
+  <p><a href="./" style="color:var(--accent)">Mon métier face à l'IA</a> · contact : monmetierfaceia@gmail.com</p>
+</footer>
+</div>
+</body>
+</html>
