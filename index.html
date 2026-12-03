@@ -66,6 +66,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   <span class="eyebrow">Diagnostic gratuit · 3 minutes</span>
   <h1>Que va changer l'IA dans votre métier, concrètement&nbsp;?</h1>
   <p class="lead"><strong>Un métier disparaît rarement d'un coup : ce sont ses tâches qui changent.</strong> Regardons les vôtres, une par une. Indiquez combien de temps vous passez sur chaque type de tâche. Vous verrez lesquelles l'IA sait déjà faire, lesquelles elle va accélérer, et lesquelles restent humaines. Sans inscription.</p>
+  <p><button type="button" id="startbtn">Commencer le diagnostic (3 min, gratuit)</button></p>
 </header>
 
 <div class="card" id="diag">
@@ -170,6 +171,10 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
     var mf = document.getElementById("metier"); if(mf) mf.value = M0;
     var ey = document.querySelector(".eyebrow"); if(ey) ey.textContent = "Diagnostic gratuit · " + M0 + " · 3 minutes";
   }
+  // bouton de démarrage en haut de page + mesure de qui voit réellement le questionnaire
+  var sb = document.getElementById("startbtn");
+  if(sb) sb.addEventListener("click", function(){ track("cta_start"); var d=document.getElementById("diag"); d.scrollIntoView({behavior:"smooth",block:"start"}); var f=d.querySelector("select"); if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 400); });
+  try{ var seen=false; var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !seen){ seen=true; track("diag_seen"); io.disconnect(); } }); },{threshold:0.4}); io.observe(document.getElementById("tasks")); }catch(e){}
   var last = null;
   document.getElementById("go").addEventListener("click", function(){
     var num=0, den=0, answers={}, groups={auto:[],aug:[],dur:[]};
