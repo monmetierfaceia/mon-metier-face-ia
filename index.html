@@ -81,6 +81,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
     <div class="scale"><span>0 %</span><span>50 %</span><span>100 %</span></div>
     <p class="note" id="explain"></p>
     <div id="cls"></div>
+    <div id="shareres" style="display:grid;gap:8px"><p class="note" style="margin:0">Partagez votre résultat (aucune donnée personnelle, juste votre fourchette) :</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="shr">Partager mon résultat</button><a id="shrli" target="_blank" rel="noopener" style="color:var(--accent);align-self:center">Publier sur LinkedIn</a></div></div>
     <p class="note">Cette estimation repose sur vos réponses et sur ce que les outils d'IA font de façon fiable fin 2026. Elle ne prédit pas ce que fera votre employeur. Un poste disparaît rarement d'un coup : ce sont surtout les tâches qui changent.</p>
   </div>
 </section>
@@ -134,6 +135,11 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   // compteur anonyme : aucun cookie, aucune donnée personnelle
   function track(type, score){ try{ fetch(EV,{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:type,source:src,score:(score==null?null:score)})}).catch(function(){}); }catch(e){} }
   track("visit");
+  // métier transmis par une page métier (?metier=Comptable) : affiché et prérempli dans le formulaire
+  var M0 = "";
+  try{ M0 = (new URLSearchParams(location.search).get("metier")||"").slice(0,60).replace(/[<>]/g,""); }catch(e){}
+  var started = false;
+  function start(){ if(!started){ started = true; track("diag_start"); } }
   // w = part de la tâche réalisable de façon fiable par l'IA actuelle (estimation interne, révisée régulièrement)
   var TASKS = [
     {id:"redac", label:"Rédiger des textes courants (e-mails, comptes rendus, courriers types)", w:.75},
@@ -159,6 +165,11 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   // exemple pré-rempli pour montrer l'outil ; l'utilisateur ajuste
   ["redac","saisie","report","plan"].forEach(function(id,i){ document.getElementById("q_"+id).value = i<2 ? "2" : "1"; });
 
+  box.addEventListener("change", start);
+  if(M0){
+    var mf = document.getElementById("metier"); if(mf) mf.value = M0;
+    var ey = document.querySelector(".eyebrow"); if(ey) ey.textContent = "Diagnostic gratuit · " + M0 + " · 3 minutes";
+  }
   var last = null;
   document.getElementById("go").addEventListener("click", function(){
     var num=0, den=0, answers={}, groups={auto:[],aug:[],dur:[]};
@@ -184,7 +195,9 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
       var h=document.createElement("p"); h.style.margin="8px 0 4px"; var tg=document.createElement("span"); tg.className="tag "+g[2]; tg.style.marginLeft="0"; tg.textContent=g[1]; h.appendChild(tg); cls.appendChild(h);
       var ul=document.createElement("ul"); ul.className="cls"; groups[g[0]].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); cls.appendChild(ul);
     });
-    track("diag_done", score);
+    start(); track("diag_done", score);
+    var surl = "https://monmetierfaceia.github.io/mon-metier-face-ia/?src=resultat-partage" + (M0 ? "&metier=" + encodeURIComponent(M0) : "");
+    document.getElementById("shrli").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(surl);
     res.hidden=false; join.hidden=false; res.scrollIntoView({behavior:"smooth",block:"start"});
   });
 
@@ -206,6 +219,14 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
       if(r.status===409){ msg.textContent="Vous êtes déjà inscrit avec cette adresse."; return; }
       throw new Error(r.status);
     }).catch(function(){ msg.className="err"; msg.textContent="L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."; btn.disabled=false; });
+  });
+  document.getElementById("shrli").addEventListener("click", function(){ track("share_result_li"); });
+  document.getElementById("shr").addEventListener("click", function(){
+    var b=this; track("share_result");
+    var sc=document.getElementById("score").textContent, surl="https://monmetierfaceia.github.io/mon-metier-face-ia/?src=resultat-partage"+(M0?"&metier="+encodeURIComponent(M0):"");
+    var txt="J'ai fait le diagnostic gratuit « Mon métier face à l'IA » : "+sc+" de mon temps de travail serait automatisable avec les outils actuels"+(M0?" ("+M0+")":"")+". Et vous ? ";
+    if(navigator.share){ navigator.share({title:"Mon métier face à l'IA", text:txt, url:surl}).catch(function(){}); return; }
+    try{ navigator.clipboard.writeText(txt+surl).then(function(){ b.textContent="Texte et lien copiés"; },function(){ b.textContent=surl; }); }catch(e){ b.textContent=surl; }
   });
   document.getElementById("copy").addEventListener("click", function(){
     var url="https://monmetierfaceia.github.io/mon-metier-face-ia/?src=partage", b=this;
