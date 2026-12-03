@@ -83,6 +83,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
     <p class="note" id="explain"></p>
     <div id="cls"></div>
     <div id="shareres" style="display:grid;gap:8px"><p class="note" style="margin:0">Partagez votre résultat (aucune donnée personnelle, juste votre fourchette) :</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="shr">Partager mon résultat</button><a id="shrli" target="_blank" rel="noopener" style="color:var(--accent);align-self:center">Publier sur LinkedIn</a></div></div>
+    <div id="next" style="display:grid;gap:6px"><strong>Trois actions gratuites, cette semaine</strong><ol style="margin:0;padding-left:20px;display:grid;gap:4px"><li id="nx1"></li><li>Prenez rendez-vous avec un conseiller en évolution professionnelle (CEP), gratuit pour tous les actifs : <a href="https://mon-cep.org/" target="_blank" rel="noopener" style="color:var(--accent)">mon-cep.org</a>.</li><li>Faites le tri de vos 10 tâches avec notre <a href="fiche-taches.html?src=resultat" style="color:var(--accent)">fiche à imprimer</a> et gardez-la pour votre prochain entretien annuel.</li></ol></div>
     <p class="note">Cette estimation repose sur vos réponses et sur ce que les outils d'IA font de façon fiable fin 2026. Elle ne prédit pas ce que fera votre employeur. Un poste disparaît rarement d'un coup : ce sont surtout les tâches qui changent.</p>
   </div>
 </section>
@@ -118,6 +119,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 
 <footer>
   <p><a href="pour-les-cse.html" style="color:var(--accent)">Vous êtes CSE, RH ou association ? Proposez le diagnostic à vos équipes</a></p>
+  <p><a href="fiche-taches.html?src=accueil" style="color:var(--accent)">Fiche gratuite à imprimer : trier mes 10 tâches face à l'IA</a></p>
   <p><a href="mon-metier-va-t-il-disparaitre.html" style="color:var(--accent)">Guide : mon métier va-t-il disparaître ? La méthode tâche par tâche</a></p>
   <p>Nous ne promettons pas d'emploi. Nous vous aidons à voir clair et à agir. Si notre service ne vous convient pas, France Travail, l'APEC et le bilan de compétences financé par le CPF sont de bonnes options.</p>
   <p id="legal">Statistiques de visite anonymes, sans cookie. Responsable du traitement : MyJournali, contact : <span id="contact">monmetierfaceia@gmail.com</span>. Données hébergées dans l'Union européenne (Supabase, Paris), conservées 12 mois au plus. Suppression sur simple demande à cette adresse. Site hébergé par GitHub Pages (GitHub Inc.).</p>
@@ -165,6 +167,10 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   });
   // exemple pré-rempli pour montrer l'outil ; l'utilisateur ajuste
   ["redac","saisie","report","plan"].forEach(function(id,i){ document.getElementById("q_"+id).value = i<2 ? "2" : "1"; });
+  // profil type par métier (pages métier) : point de départ plus juste, l'utilisateur ajuste
+  var PRESETS = {"Acheteur": "2201223002", "Agent de voyages": "2231022001", "Agent immobilier": "2120023021", "Agent logistique": "1300121031", "Assistant RH": "3321120100", "Assistant administratif": "3322120000", "Assistant commercial": "3321121000", "Assistant de direction": "3112131001", "Assistant juridique": "3213020001", "Chargé de marketing digital": "3101221002", "Chargé de recrutement": "3212122102", "Community manager": "3031121001", "Comptable": "1311220001", "Conseiller bancaire": "2220123001", "Conseiller client": "2230012000", "Contrôleur de gestion": "1201311002", "Développeur": "1001110103", "Data analyst": "1201310002", "Formateur": "2011021311", "Gestionnaire ADV": "2320131000", "Gestionnaire de paie": "1321120001", "Gestionnaire sinistres": "3222022002", "Graphiste": "1000011013", "Infirmier": "1200011232", "Journaliste": "3002111022", "Photographe": "1010011032", "Rédacteur web": "3003010001", "Secrétaire médicale": "2330031000", "Téléconseiller": "1230012000", "Traducteur": "1003010002"};
+  var IDS = TASKS.map(function(t){ return t.id; });
+  try{ var pm = new URLSearchParams(location.search).get("metier"); if(pm && PRESETS[pm]){ PRESETS[pm].split("").forEach(function(v,i){ document.getElementById("q_"+IDS[i]).value = v; }); var hint=document.createElement("p"); hint.className="note"; hint.textContent="Réponses préremplies avec un profil type de « "+pm+" ». Ajustez-les à votre propre semaine."; box.parentNode.insertBefore(hint, box); } }catch(e){}
 
   box.addEventListener("change", start);
   if(M0){
@@ -200,6 +206,9 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
       var h=document.createElement("p"); h.style.margin="8px 0 4px"; var tg=document.createElement("span"); tg.className="tag "+g[2]; tg.style.marginLeft="0"; tg.textContent=g[1]; h.appendChild(tg); cls.appendChild(h);
       var ul=document.createElement("ul"); ul.className="cls"; groups[g[0]].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); cls.appendChild(ul);
     });
+    var nx = document.getElementById("nx1"); if(nx) nx.textContent = groups.auto.length
+      ? "Essayez un outil d'IA sur une tâche « déjà automatisable » (" + groups.auto[0].replace(/\s*\(.*\)$/,"").toLowerCase() + ") : vous saurez ce qu'il fait bien et ce qu'il rate."
+      : "Notez les tâches où l'IA vous ferait gagner du temps : c'est là que se jouera votre métier.";
     start(); track("diag_done", score);
     var surl = "https://monmetierfaceia.github.io/mon-metier-face-ia/?src=resultat-partage" + (M0 ? "&metier=" + encodeURIComponent(M0) : "");
     document.getElementById("shrli").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(surl);
