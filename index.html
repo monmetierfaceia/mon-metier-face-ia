@@ -71,7 +71,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 
 <div class="card" id="diag">
   <div id="tasks"></div>
-  <div style="margin-top:18px"><button id="go" type="button">Voir mon résultat</button></div>
+  <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button id="go" type="button">Voir mon résultat</button><span class="note" id="prog" role="status"></span></div>
 </div>
 
 <section id="result" hidden>
@@ -92,10 +92,10 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   <h2>Recevoir votre plan d'action personnalisé</h2>
   <p>Nous préparons un plan de reconversion sur mesure : les métiers proches du vôtre qui recrutent, les compétences à ajouter, et des formations précises (dont celles finançables par votre CPF). Inscrivez-vous pour être prévenu à l'ouverture.</p>
   <form id="f" class="card" novalidate>
-    <div class="field"><label for="prenom">Prénom</label><input id="prenom" type="text" maxlength="80" autocomplete="given-name"></div>
+    <div class="field"><label for="prenom">Prénom (facultatif)</label><input id="prenom" type="text" maxlength="80" autocomplete="given-name"></div>
     <div class="field"><label for="email">E-mail *</label><input id="email" type="email" required maxlength="254" autocomplete="email"></div>
     <div class="field"><label for="metier">Votre métier *</label><input id="metier" type="text" required maxlength="120" placeholder="ex. comptable fournisseurs"></div>
-    <div class="field"><label for="secteur">Secteur</label><input id="secteur" type="text" maxlength="120" placeholder="ex. banque, assurance, industrie"></div>
+    <div class="field"><label for="secteur">Secteur (facultatif)</label><input id="secteur" type="text" maxlength="120" placeholder="ex. banque, assurance, industrie"></div>
     <label class="check"><input id="preresa" type="checkbox"><span><strong>Je préréserve mon plan personnalisé à 49 €.</strong> Aucun paiement maintenant. Vous me contacterez à l'ouverture et je déciderai à ce moment-là.</span></label>
     <label class="check"><input id="consent" type="checkbox" required><span>J'accepte que mes réponses et mon e-mail soient utilisés uniquement pour me recontacter au sujet de ce service. Désinscription sur simple demande. *</span></label>
     <div><button id="send" type="submit">M'inscrire</button></div>
@@ -120,6 +120,7 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
 
 <footer>
   <p><a href="pour-les-cse.html" style="color:var(--accent)">Vous êtes CSE, RH ou association ? Proposez le diagnostic à vos équipes</a></p>
+  <p><a href="entretien-annuel-ia.html?src=accueil" style="color:var(--accent)">Entretien annuel : 6 questions à poser sur l'IA et votre poste</a> · <a href="comparateur-metiers.html?src=accueil" style="color:var(--accent)">Comparer deux métiers</a></p>
   <p><a href="fiche-taches.html?src=accueil" style="color:var(--accent)">Fiche gratuite à imprimer : trier mes 10 tâches face à l'IA</a></p>
   <p><a href="mon-metier-va-t-il-disparaitre.html" style="color:var(--accent)">Guide : mon métier va-t-il disparaître ? La méthode tâche par tâche</a></p>
   <p>Nous ne promettons pas d'emploi. Nous vous aidons à voir clair et à agir. Si notre service ne vous convient pas, France Travail, l'APEC et le bilan de compétences financé par le CPF sont de bonnes options.</p>
@@ -174,6 +175,13 @@ footer{margin-top:48px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
   try{ var pm = new URLSearchParams(location.search).get("metier"); if(pm && PRESETS[pm]){ PRESETS[pm].split("").forEach(function(v,i){ document.getElementById("q_"+IDS[i]).value = v; }); var hint=document.createElement("p"); hint.className="note"; hint.textContent="Réponses préremplies avec un profil type de « "+pm+" ». Ajustez-les à votre propre semaine."; box.parentNode.insertBefore(hint, box); } }catch(e){}
 
   box.addEventListener("change", start);
+  // compteur de progression : combien de tâches ont été renseignées par la personne
+  var touched={};
+  function prog(){ var n=Object.keys(touched).length, el=document.getElementById("prog"); if(el) el.textContent = n ? n+" tâche"+(n>1?"s":"")+" sur 10 ajustée"+(n>1?"s":"")+" à votre semaine" : "Ajustez au moins 3 tâches pour un résultat fidèle"; }
+  box.addEventListener("change", function(e){ if(e.target && e.target.id){ touched[e.target.id]=1; prog(); } });
+  prog();
+  // mesure : la personne voit-elle le formulaire d'inscription après son résultat ?
+  try{ var js=false; var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !js && !document.getElementById("join").hidden){ js=true; track("join_seen"); io2.disconnect(); } }); },{threshold:0.3}); io2.observe(document.getElementById("join")); }catch(e){}
   if(M0){
     var mf = document.getElementById("metier"); if(mf) mf.value = M0;
     var ey = document.querySelector(".eyebrow"); if(ey) ey.textContent = "Diagnostic gratuit · " + M0 + " · 3 minutes";

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comparer deux métiers face à l'IA</title>
+<meta name="description" content="Comparez votre métier actuel et un métier visé : part du temps automatisable, tâches qui changent, tâches qui restent humaines. Outil gratuit, sans inscription.">
+<meta property="og:title" content="Comparer deux métiers face à l'IA">
+<meta property="og:description" content="Votre métier actuel et un métier visé, tâche par tâche. Gratuit, sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monmetierfaceia.github.io/mon-metier-face-ia/comparateur-metiers.html">
+<link rel="canonical" href="https://monmetierfaceia.github.io/mon-metier-face-ia/comparateur-metiers.html">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#1d2622;--muted:#5b6862;--line:#d9dfdb;--accent:#1f6f5c;--warn:#b4562b;--mid:#c49a2c;--safe:#2f7d4f}
+@media (prefers-color-scheme: dark){:root{--bg:#121815;--surface:#1a221e;--ink:#e6ece8;--muted:#9aa8a1;--line:#2c3732;--accent:#5cc0a3;--warn:#e08a5f;--mid:#e0bd5c;--safe:#6cc28f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.noprint{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+button,.btn{font:inherit;padding:9px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-size:.85rem}
+td{height:38px}
+td.c{width:70px;text-align:center}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.l1::before{background:var(--warn)}.l2::before{background:var(--mid)}.l3::before{background:var(--safe)}
+.q{margin-top:18px;display:grid;gap:10px}
+.q p{margin:0}.line{border-bottom:1px solid var(--line);height:26px}
+.foot{margin-top:22px;font-size:.85rem;color:var(--muted)}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#888}
+  .noprint{display:none}.wrap{padding:0;max-width:none}body{font-size:12pt}td{height:32px}
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.big{font-size:1.6rem;font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:5px;position:relative;margin:6px 0}
+.bar i{position:absolute;top:0;height:100%;background:var(--accent);border-radius:5px;opacity:.8}
+ul{margin:6px 0;padding-left:20px}
+.note{color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Comparer deux métiers face à l'IA</h1>
+<p class="lead">Vous pensez à changer de poste ? Comparez votre métier actuel et celui que vous visez, à partir d'un profil type de tâches. Ce sont des profils moyens : pour votre propre poste, le <a href="./?src=comparateur">diagnostic en 3 minutes</a> sera plus juste.</p>
+<div class="grid">
+  <label>Mon métier actuel<select id="a"></select></label>
+  <label>Le métier que je vise<select id="b"></select></label>
+</div>
+<div class="grid" id="out" style="margin-top:16px"></div>
+<p id="sum" style="margin-top:16px"></p>
+<div class="noprint"><button type="button" id="share">Copier le lien de cette comparaison</button> <a class="btn alt" href="./?src=comparateur">Faire mon diagnostic personnel</a></div>
+<p class="note" style="margin-top:20px">Méthode : chaque tâche est pondérée par la part que les outils d'IA font de façon fiable fin 2026 (estimation interne, révisée régulièrement), et par le temps type qu'y consacre le métier. Fourchette de plus ou moins 15 points. Cela ne prédit pas les décisions d'un employeur. Pour vous faire accompagner gratuitement : conseil en évolution professionnelle, mon-cep.org.</p>
+<p class="note"><a href="./">Mon métier face à l'IA</a> · <a href="fiche-taches.html?src=comparateur">Fiche à imprimer</a> · contact : monmetierfaceia@gmail.com</p>
+</div>
+<script>
+(function(){
+  var KEY="sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw", EV="https://lztimrtslogohroyclew.supabase.co/rest/v1/events", src="comparateur";
+  try{var q0=new URLSearchParams(location.search);if(q0.get("src"))src=q0.get("src").slice(0,80);if(q0.get("t")==="1")localStorage.setItem("mmfia_test","1");if(localStorage.getItem("mmfia_test")==="1")src="probe";}catch(e){}
+  function track(t,sc){try{fetch(EV,{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:t,source:src,score:(sc==null?null:sc)})}).catch(function(){});}catch(e){}}
+  track("visit");
+  var TASKS = [
+    {id:"redac", label:"Rédiger des textes courants (e-mails, comptes rendus, courriers types)", w:.75},
+    {id:"saisie", label:"Saisir, contrôler ou rapprocher des données", w:.8},
+    {id:"faq", label:"Répondre aux questions habituelles de clients ou d'usagers", w:.7},
+    {id:"synth", label:"Résumer, traduire ou classer des documents", w:.8},
+    {id:"report", label:"Produire des tableaux de bord et des analyses chiffrées", w:.55},
+    {id:"plan", label:"Organiser des plannings, relancer, suivre des dossiers", w:.5},
+    {id:"nego", label:"Négocier, convaincre, gérer des situations tendues", w:.15},
+    {id:"people", label:"Encadrer, former ou accompagner des personnes", w:.15},
+    {id:"terrain", label:"Travailler sur le terrain, manipuler, réparer, soigner", w:.08},
+    {id:"decide", label:"Décider dans des situations floues ou nouvelles", w:.2}
+  ];
+  var PRESETS = {"Acheteur": "2201223002", "Agent de voyages": "2231022001", "Agent immobilier": "2120023021", "Agent logistique": "1300121031", "Assistant RH": "3321120100", "Assistant administratif": "3322120000", "Assistant commercial": "3321121000", "Assistant de direction": "3112131001", "Assistant juridique": "3213020001", "Chargé de marketing digital": "3101221002", "Chargé de recrutement": "3212122102", "Community manager": "3031121001", "Comptable": "1311220001", "Conseiller bancaire": "2220123001", "Conseiller client": "2230012000", "Contrôleur de gestion": "1201311002", "Développeur": "1001110103", "Data analyst": "1201310002", "Formateur": "2011021311", "Gestionnaire ADV": "2320131000", "Gestionnaire de paie": "1321120001", "Gestionnaire sinistres": "3222022002", "Graphiste": "1000011013", "Infirmier": "1200011232", "Journaliste": "3002111022", "Photographe": "1010011032", "Rédacteur web": "3003010001", "Secrétaire médicale": "2330031000", "Téléconseiller": "1230012000", "Traducteur": "1003010002"};
+  var names=Object.keys(PRESETS).sort(function(x,y){return x.localeCompare(y,"fr");});
+  var A=document.getElementById("a"),B=document.getElementById("b");
+  names.forEach(function(n){[A,B].forEach(function(s){var o=document.createElement("option");o.value=n;o.textContent=n;s.appendChild(o);});});
+  var q=new URLSearchParams(location.search);
+  A.value=PRESETS[q.get("a")]?q.get("a"):"Assistant administratif"; B.value=PRESETS[q.get("b")]?q.get("b"):"Chargé de recrutement";
+  function calc(n){var p=PRESETS[n].split("").map(Number),num=0,den=0,hum=[],auto=[];TASKS.forEach(function(t,i){num+=p[i]*t.w;den+=p[i];if(p[i]>=2){(t.w>=.7?auto:t.w<.4?hum:[]).push(t.label.replace(/\s*\(.*\)$/,""));}});return{s:Math.round(num/den*100),hum:hum,auto:auto};}
+  function card(n,r){var c=document.createElement("div");c.className="card";var lo=Math.max(0,r.s-15),hi=Math.min(100,r.s+15);
+    var h=document.createElement("strong");h.textContent=n;c.appendChild(h);
+    var b=document.createElement("div");b.className="big";b.textContent=lo+" à "+hi+" %";c.appendChild(b);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.left=lo+"%";i.style.width=(hi-lo)+"%";bar.appendChild(i);c.appendChild(bar);
+    var nt=document.createElement("div");nt.className="note";nt.textContent="du temps de travail type automatisable";c.appendChild(nt);
+    [["Tâches fréquentes déjà automatisables",r.auto],["Tâches fréquentes qui restent humaines",r.hum]].forEach(function(g){if(!g[1].length)return;var p=document.createElement("p");p.style.margin="10px 0 0";p.textContent=g[0]+" :";c.appendChild(p);var ul=document.createElement("ul");g[1].forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});c.appendChild(ul);});
+    return c;}
+  var first=true;
+  function run(){var ra=calc(A.value),rb=calc(B.value),o=document.getElementById("out");o.textContent="";o.appendChild(card(A.value,ra));o.appendChild(card(B.value,rb));
+    var d=rb.s-ra.s;document.getElementById("sum").textContent= A.value===B.value?"Choisissez deux métiers différents.": (d<=-10?"Le métier visé repose davantage sur des tâches qui restent humaines : un mouvement qui va dans le bon sens face à l'IA.":d>=10?"Le métier visé est plus exposé que le vôtre : vérifiez qu'il vous apporte autre chose (salaire, intérêt, recrutements).":"Les deux métiers sont exposés de façon proche : la différence se jouera sur les compétences que vous ajoutez.");
+    try{history.replaceState(null,"","?a="+encodeURIComponent(A.value)+"&b="+encodeURIComponent(B.value)+(src!=="comparateur"&&src!=="probe"?"&src="+encodeURIComponent(src):""));}catch(e){}
+    if(!first)track("compare_done",rb.s-ra.s);first=false;}
+  A.addEventListener("change",run);B.addEventListener("change",run);run();
+  document.getElementById("share").addEventListener("click",function(){var b=this,u="https://monmetierfaceia.github.io/mon-metier-face-ia/comparateur-metiers.html?a="+encodeURIComponent(A.value)+"&b="+encodeURIComponent(B.value)+"&src=comparateur-partage";track("compare_share");try{navigator.clipboard.writeText(u).then(function(){b.textContent="Lien copié";},function(){b.textContent=u;});}catch(e){b.textContent=u;}});
+})();
+</script>
+</body>
+</html>
