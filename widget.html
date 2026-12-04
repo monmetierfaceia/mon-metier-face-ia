@@ -40,7 +40,7 @@ select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   var p=q&&q.get("p")?q.get("p").replace(/[^a-z0-9-]/gi,"").slice(0,40):"";
   var src="widget"+(p?"-"+p:"");
   var test=false; try{ if(q&&q.get("t")==="1")localStorage.setItem("mmfia_test","1"); test=localStorage.getItem("mmfia_test")==="1"; }catch(e){}
-  if(test) src="probe";
+  if(test) src="probe"; if(/bot|crawl|spider|preview|headless|linkedin|facebookexternalhit|embedly|slurp/i.test(navigator.userAgent||"")||navigator.webdriver)src="robot";
   var KEY="sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
   function track(type){ try{ fetch("https://lztimrtslogohroyclew.supabase.co/rest/v1/events",{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:type,source:src})}).catch(function(){}); }catch(e){} }
   track("widget_view");
