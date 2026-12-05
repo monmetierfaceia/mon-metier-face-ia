@@ -40,7 +40,7 @@ select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   var p=q&&q.get("p")?q.get("p").replace(/[^a-z0-9-]/gi,"").slice(0,40):"";
   var src="widget"+(p?"-"+p:"");
   var test=false; try{ if(q&&q.get("t")==="1")localStorage.setItem("mmfia_test","1"); test=localStorage.getItem("mmfia_test")==="1"; }catch(e){}
-  if(test) src="probe"; if(/bot|crawl|spider|preview|headless|linkedin|facebookexternalhit|embedly|slurp/i.test(navigator.userAgent||"")||navigator.webdriver)src="robot";
+  if(test) src="probe"; if(/bot|crawl|spider|preview|headless|linkedin|facebookexternalhit|embedly|slurp/i.test(navigator.userAgent||"")||navigator.webdriver)src="robot"; if(src==="direct"){var ua0=navigator.userAgent||"";if(/Instagram/i.test(ua0))src="instagram";else if(/musical_ly|TikTok|BytedanceWebview|trill/i.test(ua0))src="tiktok";else if(/FBAN|FBAV|FB_IAB/i.test(ua0))src="facebook";else{try{var r0=document.referrer;if(/youtube\.com|youtu\.be/i.test(r0))src="youtube";else if(/instagram\.com/i.test(r0))src="instagram";else if(/tiktok\.com/i.test(r0))src="tiktok";else if(/facebook\.com/i.test(r0))src="facebook";}catch(e){}}}
   var KEY="sb_publishable_QEkn1W5_zW-W3_HktSaabQ_nApf4Tuw";
   function track(type){ try{ fetch("https://lztimrtslogohroyclew.supabase.co/rest/v1/events",{method:"POST",keepalive:true,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({type:type,source:src})}).catch(function(){}); }catch(e){} }
   track("widget_view");
