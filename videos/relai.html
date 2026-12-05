@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relai</title>
+<script>
+// Transmet une vidéo publique du site à la page qui l'intègre (publication des Reels depuis le navigateur).
+(async function(){
+  var v=new URLSearchParams(location.search).get("v")||"";
+  if(!/^[a-z0-9-]+$/.test(v)){parent.postMessage({mmfia:1,err:"id"},"*");return;}
+  try{var b=await (await fetch(v+".mp4")).arrayBuffer();parent.postMessage({mmfia:1,name:v,buf:b},"*",[b]);}
+  catch(e){parent.postMessage({mmfia:1,err:String(e)},"*");}
+})();
+</script>
